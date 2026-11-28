@@ -93,6 +93,13 @@ Automated checks from `file://` with Playwright 1.65.1 on Windows.
 
 Full results are in `docs/BROWSER_COMPATIBILITY_LOG.csv`. Edge is reported as Edge, not Chrome; Chrome-specific behaviour remains unverified.
 
+## Published URLs
+
+- **Private source repository:** https://github.com/Ajai8027/aditi-learning-studio
+- **Live production preview:** https://aditi-learning-studio.vercel.app
+- **Vercel project:** `ajaikarthicks-projects/aditi-learning-studio`
+- **Live QA:** HTTP 200, no overflow, all images loaded, menu and form pass, zero console/HTTP errors in Edge and Firefox at 390px and 1440px. No reviewer collaborator was added to the private repo.
+
 ## Running the project
 
 Open `index.html` directly or serve the folder with `npx serve .`. Deploy the project root as a static site on Netlify/Vercel. No build step is required. To make changes, edit `styles.css`/`main.js` and regenerate the minified files.
