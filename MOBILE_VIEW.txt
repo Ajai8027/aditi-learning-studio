@@ -1,0 +1,24 @@
+ADITI LEARNING STUDIO — VIEWING ON MOBILE
+=========================================
+
+Google Drive's mobile app displays .html files as raw source code, so the
+index.html file in this folder cannot render inside Drive on a phone. This is
+a Google Drive limitation, not a problem with the page.
+
+TO SEE THE ACTUAL WEBSITE ON YOUR PHONE, open this link in any mobile browser:
+
+    https://aditi-learning-studio.vercel.app
+
+A visual preview is also included in this folder:
+
+    docs/aditi-learning-studio-preview.pdf
+    (page 1 = desktop 1440px, page 2 = mobile 390px)
+
+About index.html
+----------------
+index.html is a fully self-contained single file: CSS, JavaScript, logo, hero
+image and all icons are embedded. Wherever HTML preview is supported (desktop
+Drive preview, a browser, a downloaded copy), it renders the complete site
+with no external files needed.
+
+To regenerate it after edits:  node tools/build-single-file.js

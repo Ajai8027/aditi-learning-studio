@@ -10,6 +10,7 @@
 - Commits:
   - `aa4a203` — Build responsive Aditi Learning Studio landing page
   - `226996b` — Add SVG favicon to prevent 404 on deployment
+  - `5d62256` — Document originality audit, deployment URLs and live QA
 - Reviewer collaborator: not added (username was not supplied).
 
 ## Live preview
@@ -19,6 +20,7 @@
 - Vercel project: `ajaikarthicks-projects/aditi-learning-studio`
 - Deployment method: Vercel CLI static-site deployment, connected to the GitHub repo.
 - No build command is required; the repository root is the publish directory.
+- `index.html` is a generated self-contained file (`node tools/build-single-file.js`); Vercel serves it directly.
 
 ## Live verification
 
@@ -38,3 +40,4 @@ Local screenshots are in `docs/screenshots/`. Live checks are logged as `QA-L01`
 - No secrets, tokens or personal form data are included in the repository.
 - The originality audit is in `docs/ORIGINALITY_AUDIT.md`.
 - Google Drive folder submission was not performed; access was not provided in this session.
+- Mobile fallback: `MOBILE_VIEW.txt` (hosted URL) and `docs/aditi-learning-studio-preview.pdf` (desktop + mobile screenshots). Drive mobile shows `.html` as source, so the hosted URL is required for a live view on a phone.

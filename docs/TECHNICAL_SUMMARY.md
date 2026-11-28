@@ -10,13 +10,18 @@ Job ID: `zdapxLd1k939TjzmTb6f`.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Semantic page structure and exact supplied copy |
+| `index.html` | Generated, fully self-contained page (CSS, JS and images embedded as data URIs) |
+| `index.source.html` | Canonical readable HTML using relative asset paths |
 | `styles.css` / `styles.min.css` | Readable BEM source and minified production CSS |
 | `main.js` / `main.min.js` | Readable ES6 source and minified production JS |
+| `tools/build-single-file.js` | Zero-dependency generator that produces `index.html` from the sources |
+| `tools/build-preview-pdf.js` | QA tool that builds the two-page PDF preview from screenshots |
 | `assets/` | Original supplied SVG logo/icons and WebP hero illustration |
 | `docs/references/` | All supplied desktop/mobile PNG + SVG references and brand PNG/SVG sources, retained for QA |
 | `docs/BROWSER_COMPATIBILITY_LOG.csv` | Actual browser QA results |
 | `docs/screenshots/` | Full-page screenshots at every tested viewport |
+| `docs/aditi-learning-studio-preview.pdf` | Two-page visual preview (1440px + 390px) for Drive/mobile viewing |
+| `MOBILE_VIEW.txt` | Phone-viewing instructions and live URL |
 
 The PNG references are used as visual QA ground truth. The page itself uses the original SVG logo/icons and WebP hero, as the technical specification requires.
 
@@ -92,6 +97,18 @@ Automated checks from `file://` with Playwright 1.65.1 on Windows.
 | Apple Safari | Not available on Windows | NOT_TESTED | — |
 
 Full results are in `docs/BROWSER_COMPATIBILITY_LOG.csv`. Edge is reported as Edge, not Chrome; Chrome-specific behaviour remains unverified.
+
+## Self-contained build and mobile viewing
+
+`index.html` is generated from `index.source.html` by `tools/build-single-file.js`. It inlines `styles.min.css`, `main.min.js` and all six asset references as base64 data URIs. The script is moved to the end of `<body>` so the DOM exists before it runs. Output is ~48.8 KB with no external requests.
+
+Verification:
+
+- Every embedded data URI decodes byte-for-byte (SHA-256) to the corresponding file in `assets/`.
+- Full-page screenshots of the generated file and the source file are **pixel-identical** at 390px and 1440px in Edge.
+- Menu, validation, preselection, confirmation, keyboard order and no-overflow checks still pass in Edge and Firefox.
+
+Google Drive's mobile app renders `.html` files as raw source; this cannot be overridden from inside the page. `MOBILE_VIEW.txt` points phone users to the hosted URL, and `docs/aditi-learning-studio-preview.pdf` (two pages: 1440px desktop and 390px mobile) provides a Drive-friendly visual preview.
 
 ## Published URLs
 

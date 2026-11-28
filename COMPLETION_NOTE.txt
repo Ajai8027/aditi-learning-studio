@@ -3,10 +3,13 @@ Job ID: zdapxLd1k939TjzmTb6f
 Date: 28 November 2026
 
 DELIVERABLES
-- Responsive single-page landing page: index.html, styles.css, main.js
+- Responsive single-page landing page: index.source.html, styles.css, main.js
+- Self-contained generated index.html (CSS, JS and images embedded as data URIs)
+- Single-file generator: tools/build-single-file.js
 - Minified production builds: styles.min.css, main.min.js
 - Original client-supplied assets in assets/
 - QA evidence: docs/screenshots/ (14 full-page captures)
+- Mobile fallback: MOBILE_VIEW.txt and docs/aditi-learning-studio-preview.pdf
 - Documentation: docs/TECHNICAL_SUMMARY.md, docs/BROWSER_COMPATIBILITY_LOG.csv,
   docs/ORIGINALITY_AUDIT.md, docs/DEPLOYMENT.md, README.md
 
@@ -23,6 +26,8 @@ PUBLISHED
   (default branch: main; no reviewer collaborator added)
 - Live production preview: https://aditi-learning-studio.vercel.app
 - Vercel project: ajaikarthicks-projects/aditi-learning-studio
+- Google Drive mobile shows .html as source code; use the hosted URL on a phone.
+  The included PDF gives a visual preview in Drive.
 
 VERIFICATION
 - Local: Edge 158.0.4370.45 and Firefox 159.0 at 320/375/390/768/1024/1200/1440px.
