@@ -1,0 +1,53 @@
+Test_ID,Browser,Browser_Version,Viewport_Px,Test_Case,Expected_Result,Actual_Result,Status,Evidence_File,Notes
+QA-E01,Edge,158.0.4370.45,320,No horizontal overflow,"document.scrollWidth <= 320","scrollWidth = 320, no overflow",PASS,docs/screenshots/edge-320.png,Playwright automated check
+QA-E02,Edge,158.0.4370.45,375,Mobile menu toggles,"Toggle visible; nav hidden; opens on click; closes on link",Toggle and aria-expanded behaved as expected,PASS,docs/screenshots/edge-375.png,"hash after link = #programs"
+QA-E03,Edge,158.0.4370.45,390,Mobile layout matches reference,"Stacked hero, cards and form at 390px",Stacked layout rendered with no overflow,PASS,docs/screenshots/edge-390.png,Visual check against supplied mobile SVG reference
+QA-E04,Edge,158.0.4370.45,768,Tablet layout,"Two-column cards and form; desktop nav",Tablet layout rendered with no overflow,PASS,docs/screenshots/edge-768.png,
+QA-E05,Edge,158.0.4370.45,1440,Desktop visual fidelity,"Two-column hero; three cards; full-width panels","Desktop layout rendered; no overflow; matches reference hierarchy",PASS,docs/screenshots/edge-1440.png,Visual check against supplied desktop SVG reference
+QA-E06,Edge,158.0.4370.45,390,Keyboard-only navigation,"First tab reaches skip link; logical order","First tab focused skip-link; focus moved to first invalid field on submit",PASS,docs/screenshots/edge-390.png,Tested after fresh page load
+QA-E07,Edge,158.0.4370.45,390,Missing name validation,"Inline error and aria-invalid on Full name","Error: Enter your full name.; aria-invalid=true",PASS,docs/screenshots/edge-390.png,
+QA-E08,Edge,158.0.4370.45,390,Invalid email validation,"Inline error on Email address","Error: Enter a valid email address.",PASS,docs/screenshots/edge-390.png,
+QA-E09,Edge,158.0.4370.45,390,Missing consent,"Inline error on consent checkbox","Error: Please agree to be contacted about your enquiry.",PASS,docs/screenshots/edge-390.png,
+QA-E10,Edge,158.0.4370.45,390,Program selection and preselect,"Choose a program required; Learn more preselects option","Required error shown; Digital Essentials preselected after Learn more",PASS,docs/screenshots/edge-390.png,
+QA-E11,Edge,158.0.4370.45,390,Optional phone validation,"Blank accepted; invalid 10-digit number rejected","Blank passed; 123 rejected with 10-digit Indian mobile error; 9876543210 accepted",PASS,docs/screenshots/edge-390.png,
+QA-E12,Edge,158.0.4370.45,390,Success confirmation local only,"Exact confirmation shown; no network; no PII retained","Confirmation exact; 0 external requests; form reset; email field empty",PASS,docs/screenshots/edge-390.png,aria-live status received focus
+QA-E13,Edge,158.0.4370.45,390,Images have alt text and dimensions,"All img elements have alt and width/height","All 5 images have alt text and dimensions; all loaded; ratios preserved",PASS,docs/screenshots/edge-390.png,Program icons use decorative empty alt
+QA-E14,Edge,158.0.4370.45,390,No JavaScript console errors,"Zero console and page errors","0 console errors; 0 page errors",PASS,docs/screenshots/edge-390.png,
+QA-E15,Edge,158.0.4370.45,1440,Anchor links resolve,"All in-page href targets exist","All in-page anchors resolved",PASS,docs/screenshots/edge-1440.png,
+QA-E16,Edge,158.0.4370.45,1440,Minified assets included,"styles.min.css and main.min.js load","Both minified production files loaded from index.html",PASS,docs/screenshots/edge-1440.png,
+QA-E17,Edge,158.0.4370.45,1024,Small desktop layout,"No horizontal overflow at 1024px","scrollWidth = 1024, no overflow",PASS,docs/screenshots/edge-1024.png,
+QA-E18,Edge,158.0.4370.45,1200,Desktop layout,"No horizontal overflow at 1200px","scrollWidth = 1200, no overflow",PASS,docs/screenshots/edge-1200.png,
+QA-E19,Edge,158.0.4370.45,390,Image aspect ratios,"Hero 3:2 preserved with no cropping","Hero rendered 322x215; all images natural/rendered ratios match within 0.02",PASS,docs/screenshots/edge-390.png,height:auto overrides HTML height attribute
+QA-E20,Edge,158.0.4370.45,1440,Reference landmark alignment,"Hero h580; hero image y207; program cards y893 approx","Hero h580; image y207; cards y894",PASS,docs/screenshots/edge-1440.png,Measured against desktop SVG reference
+QA-F01,Firefox,159.0,320,No horizontal overflow,"document.scrollWidth <= 320","scrollWidth = 320, no overflow",PASS,docs/screenshots/firefox-320.png,Playwright automated check
+QA-F02,Firefox,159.0,375,Mobile menu toggles,"Toggle visible; nav hidden; opens on click; closes on link","Toggle and aria-expanded behaved as expected",PASS,docs/screenshots/firefox-375.png,"hash after link = #programs"
+QA-F03,Firefox,159.0,390,Mobile layout and form validation,"Stacked layout; all validation rules; local confirmation","Layout correct; 4 inline errors on empty submit; valid submit shows exact confirmation",PASS,docs/screenshots/firefox-390.png,No external requests
+QA-F04,Firefox,159.0,768,Tablet layout,"Two-column cards and form; desktop nav","Tablet layout rendered with no overflow",PASS,docs/screenshots/firefox-768.png,
+QA-F05,Firefox,159.0,1440,Desktop visual fidelity,"Two-column hero; three cards; full-width panels","Desktop layout rendered; no overflow; matches reference hierarchy",PASS,docs/screenshots/firefox-1440.png,Visual check against supplied desktop SVG reference
+QA-F06,Firefox,159.0,390,Keyboard-only navigation,"First tab reaches skip link","First tab focused skip-link",PASS,docs/screenshots/firefox-390.png,
+QA-F07,Firefox,159.0,390,Program selection and success,"Preselect works; success focus and privacy notice","Digital Essentials preselected; status focused; no PII retained",PASS,docs/screenshots/firefox-390.png,
+QA-F08,Firefox,159.0,390,No JavaScript console errors,"Zero console and page errors","0 console errors; 0 page errors",PASS,docs/screenshots/firefox-390.png,
+QA-F09,Firefox,159.0,1024,Small desktop layout,"No horizontal overflow at 1024px","scrollWidth = 1024, no overflow",PASS,docs/screenshots/firefox-1024.png,
+QA-F10,Firefox,159.0,1200,Desktop layout,"No horizontal overflow at 1200px","scrollWidth = 1200, no overflow",PASS,docs/screenshots/firefox-1200.png,
+QA-F11,Firefox,159.0,390,Image aspect ratios,"Hero 3:2 preserved with no cropping","Hero rendered 322x215; all images natural/rendered ratios match within 0.02",PASS,docs/screenshots/firefox-390.png,
+QA-F12,Firefox,159.0,1440,Reference landmark alignment,"Hero h580; hero image y207; program cards y893 approx","Hero h580; image y207; cards y894",PASS,docs/screenshots/firefox-1440.png,Measured against desktop SVG reference
+QA-01,Chrome,NOT_INSTALLED,320,No horizontal overflow,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-02,Chrome,NOT_INSTALLED,375,Mobile menu toggles,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-03,Chrome,NOT_INSTALLED,390,Layout matches mobile reference,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-04,Chrome,NOT_INSTALLED,768,Tablet layout,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-05,Chrome,NOT_INSTALLED,1440,Desktop visual fidelity,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-06,Firefox,159.0,390,Navigation and form,"Pass per technical specification","Menu and form validated",PASS,docs/screenshots/firefox-390.png,
+QA-07,Firefox,159.0,1440,Desktop card layout,"Pass per technical specification","Three cards rendered in a row",PASS,docs/screenshots/firefox-1440.png,
+QA-08,Safari,NOT_AVAILABLE,390,Mobile layout,"Pass per technical specification",,NOT_TESTED,,Safari is unavailable on Windows; no macOS test device
+QA-09,Safari,NOT_AVAILABLE,1440,Desktop layout,"Pass per technical specification",,NOT_TESTED,,Safari is unavailable on Windows; no macOS test device
+QA-10,Chrome,NOT_INSTALLED,390,Keyboard-only navigation,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-11,Chrome,NOT_INSTALLED,390,Missing name validation,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-12,Chrome,NOT_INSTALLED,390,Invalid email validation,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-13,Chrome,NOT_INSTALLED,390,Missing consent,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-14,Chrome,NOT_INSTALLED,390,Program selection,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-15,Chrome,NOT_INSTALLED,390,Optional phone validation,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-16,Chrome,NOT_INSTALLED,390,Success confirmation local only,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-17,Chrome,NOT_INSTALLED,390,Images have alt text,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-18,Chrome,NOT_INSTALLED,390,No JavaScript console errors,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-19,Chrome,NOT_INSTALLED,1440,Anchor links resolve,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine
+QA-20,Chrome,NOT_INSTALLED,1440,Minified assets included,"Pass per technical specification",,NOT_TESTED,,Google Chrome is not installed on this Windows machine

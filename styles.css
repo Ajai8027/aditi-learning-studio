@@ -1,0 +1,974 @@
+/* ==========================================================================
+   Aditi Learning Studio — responsive landing page styles
+   Readable source file. The production build is styles.min.css.
+   Organisation: variables -> reset/base -> header -> sections -> components
+   -> responsive breakpoints (768px, 1100px) -> reduced motion.
+   Naming follows BEM: block, block__element, block--modifier.
+   ========================================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --color-navy: #132B3A;
+  --color-teal: #0C8077;
+  --color-teal-dark: #0A6D65;
+  --color-mint: #DDF2D7;
+  --color-hero: #E6F4F0;
+  --color-gold: #F6B55B;
+  --color-paper: #F5F9F8;
+  --color-muted: #607382;
+  --color-white: #FFFFFF;
+  --color-border: #B6CDCA;
+  --color-danger: #B3261E;
+  --content-width: 1312px;
+  --radius-panel: 24px;
+  --radius-card: 17px;
+  --radius-field: 10px;
+  --shadow-card: 0 10px 28px rgba(19, 43, 58, 0.06);
+}
+
+/* ---------- Reset and base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-navy);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--color-white);
+  border-bottom: 1px solid rgba(19, 43, 58, 0.07);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  max-width: var(--content-width);
+  min-height: 79px;
+  margin-inline: auto;
+  padding: 12px 15px;
+}
+
+.site-header__brand {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.site-header__brand img {
+  width: 150px;
+  height: auto;
+}
+
+.site-header__menu-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-mint);
+  color: var(--color-teal);
+  cursor: pointer;
+}
+
+.site-header__menu-icon {
+  display: grid;
+  gap: 4px;
+  width: 20px;
+}
+
+.site-header__menu-icon span {
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.site-header__nav {
+  display: none;
+  width: 100%;
+}
+
+.site-header__nav--open {
+  display: block;
+}
+
+.site-header__nav-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 6px 0 14px;
+  list-style: none;
+}
+
+.site-header__nav-link {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-header__nav-link:hover,
+.site-header__nav-link:focus-visible {
+  background: var(--color-hero);
+}
+
+.site-header__nav-cta {
+  width: 100%;
+}
+
+/* ---------- Shared buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 11px 22px;
+  border: 2px solid var(--color-teal);
+  border-radius: 13px;
+  background: var(--color-teal);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.button:hover {
+  border-color: var(--color-teal-dark);
+  background: var(--color-teal-dark);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button--outline {
+  background: var(--color-white);
+  color: var(--color-teal);
+}
+
+.button--outline:hover {
+  background: var(--color-mint);
+}
+
+.button--small {
+  min-height: 48px;
+  padding: 10px 18px;
+  font-size: 16px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 16px 15px 0;
+}
+
+.hero__inner {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  /* Tuned against the 390px reference: 36/38 gutters and a 12px media gap. */
+  padding: 36px 19px 38px;
+  border-radius: var(--radius-panel);
+  background: var(--color-hero);
+}
+
+.hero__eyebrow {
+  margin: 0 0 16px;
+  color: var(--color-teal);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  line-height: 1.4;
+}
+
+.hero__title {
+  margin: 0;
+  color: var(--color-navy);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.hero__description {
+  max-width: 46ch;
+  margin: 16px 0 0;
+  color: var(--color-muted);
+  font-size: 16px;
+}
+
+.hero__actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.hero__media {
+  margin: 0;
+}
+
+/* height:auto is required: the HTML height attribute would otherwise force a
+   640px box and crop the 3:2 illustration via the aspect-ratio override. */
+.hero__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 18px;
+}
+
+/* ---------- Generic sections ---------- */
+.section {
+  padding: 26px 15px 0;
+}
+
+.section__inner {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.section__heading {
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.section__heading h2 {
+  margin: 0;
+  color: var(--color-navy);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.section__heading p {
+  max-width: 54ch;
+  margin: 6px auto 0;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+/* ---------- Programs ---------- */
+.programs__grid {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program-card {
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.program-card__body {
+  display: grid;
+  grid-template-columns: 61px minmax(0, 1fr);
+  grid-template-areas:
+    "badge title"
+    "badge description"
+    "badge link";
+  column-gap: 14px;
+  row-gap: 3px;
+  align-items: start;
+}
+
+.program-card__badge {
+  position: relative;
+  grid-area: badge;
+  width: 61px;
+  height: 61px;
+}
+
+.program-card__icon {
+  width: 61px;
+  height: 61px;
+}
+
+.program-card__number {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--color-white);
+  color: var(--color-teal);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.program-card__title {
+  grid-area: title;
+  margin: 2px 0 0;
+  color: var(--color-navy);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.program-card__description {
+  grid-area: description;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.program-card__link {
+  grid-area: link;
+  justify-self: start;
+  margin-top: 2px;
+  color: var(--color-teal);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.program-card__link:hover,
+.program-card__link:focus-visible {
+  text-decoration: underline;
+}
+
+/* ---------- Benefits (compact strip; no separate reference artwork exists) ---------- */
+.benefits {
+  padding-top: 28px;
+}
+
+.benefits .section__heading {
+  margin-bottom: 8px;
+}
+
+.benefits__grid {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  min-width: 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--color-mint);
+  border-radius: 10px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.benefit__title {
+  margin: 0;
+  color: var(--color-navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.benefit__description {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+/* ---------- Registration form ---------- */
+.registration {
+  padding-top: 24px;
+}
+
+.registration__panel {
+  padding: 20px 16px;
+  border-radius: 22px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.registration__heading {
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.registration__heading p {
+  margin-inline: 0;
+}
+
+.registration__grid {
+  display: grid;
+  gap: 14px;
+}
+
+.registration__field {
+  min-width: 0;
+}
+
+.registration__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.registration__input {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-field);
+  background: #FAFCFB;
+  color: var(--color-navy);
+  font-size: 15px;
+}
+
+.registration__input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.8;
+}
+
+.registration__input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  background: #FFF8F7;
+}
+
+.registration__select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-teal) 50%), linear-gradient(135deg, var(--color-teal) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 25px, calc(100% - 14px) 25px;
+  background-repeat: no-repeat;
+  background-size: 6px 6px, 6px 6px;
+  padding-right: 40px;
+}
+
+.registration__hint {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.registration__error {
+  margin: 4px 0 0;
+  color: var(--color-danger);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.registration__error:empty {
+  display: none;
+}
+
+.registration__field--checkbox {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+}
+
+.registration__checkbox {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--color-teal);
+}
+
+.registration__checkbox-label {
+  color: var(--color-navy);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.registration__field--checkbox .registration__error {
+  grid-column: 2;
+}
+
+.registration__submit {
+  width: 100%;
+  min-height: 50px;
+}
+
+.registration__status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-teal);
+  border-radius: 12px;
+  background: var(--color-mint);
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.registration__status[hidden] {
+  display: none;
+}
+
+.registration__privacy {
+  margin: 10px 0 0;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+/* ---------- FAQ ---------- */
+.faq__list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq__item {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.faq__question {
+  margin: 0 0 6px;
+  color: var(--color-navy);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.faq__answer {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 32px;
+  padding: 18px 15px;
+  background: var(--color-navy);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* ---------- Tablet: 768px and above ---------- */
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 100px;
+  }
+
+  .site-header__inner {
+    min-height: 88px;
+    padding: 14px 24px;
+    gap: 20px;
+  }
+
+  .site-header__brand img {
+    width: 180px;
+  }
+
+  .site-header__menu-toggle {
+    display: none;
+  }
+
+  .site-header__nav {
+    display: block;
+    width: auto;
+  }
+
+  .site-header__nav-list {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .site-header__nav-link {
+    padding: 8px 4px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .site-header__nav-cta {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .hero {
+    padding: 24px 24px 0;
+  }
+
+  .hero__inner {
+    gap: 32px;
+    padding: 44px 34px;
+  }
+
+  .hero__title {
+    font-size: 42px;
+  }
+
+  .hero__description {
+    font-size: 19px;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hero__media {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .section {
+    padding: 40px 24px 0;
+  }
+
+  .section__heading {
+    margin-bottom: 20px;
+  }
+
+  .section__heading h2 {
+    font-size: 32px;
+  }
+
+  .section__heading p {
+    font-size: 16px;
+  }
+
+  .programs__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .benefits__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .registration__panel {
+    padding: 28px;
+  }
+
+  .registration__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+  }
+
+  .registration__field--checkbox,
+  .registration__field--submit {
+    grid-column: 1 / -1;
+  }
+
+  .registration__submit {
+    width: auto;
+    min-width: 240px;
+  }
+
+  .faq__item {
+    padding: 18px 22px;
+  }
+
+  .faq__question {
+    font-size: 18px;
+  }
+
+  .faq__answer {
+    font-size: 14px;
+  }
+}
+
+/* ---------- Desktop: 1100px and above ---------- */
+@media (min-width: 1100px) {
+  .site-header__inner {
+    min-height: 100px;
+    padding: 20px 30px;
+  }
+
+  .site-header__brand img {
+    width: 215px;
+    height: 48px;
+  }
+
+  .site-header__nav-list {
+    gap: 30px;
+  }
+
+  .site-header__nav-link {
+    font-size: 20px;
+  }
+
+  .hero {
+    padding: 36px 64px 0;
+  }
+
+  /* Align both columns to the reference top edge instead of vertically centring
+     them; this puts the eyebrow, buttons and illustration at their reference y. */
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: 48px;
+    min-height: 580px;
+    padding: 70px 40px;
+    border-radius: 30px;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 22px;
+    font-size: 18px;
+  }
+
+  .hero__title {
+    font-size: 58px;
+    line-height: 1.12;
+  }
+
+  .hero__description {
+    max-width: 36ch;
+    margin-top: 28px;
+    font-size: 23px;
+  }
+
+  .hero__actions {
+    gap: 16px;
+    margin-top: 38px;
+  }
+
+  .hero__actions .button {
+    min-height: 65px;
+    padding: 18px 28px;
+    font-size: 21px;
+  }
+
+  .hero__media {
+    max-width: 566px;
+  }
+
+  .hero__image {
+    border-radius: 24px;
+  }
+
+  .section {
+    padding: 48px 64px 0;
+  }
+
+  .section__heading {
+    margin-bottom: 42px;
+  }
+
+  .section__heading h2 {
+    font-size: 42px;
+  }
+
+  .section__heading p {
+    font-size: 19px;
+  }
+
+  .programs__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .program-card {
+    min-height: 307px;
+    padding: 31px;
+    border-radius: 25px;
+  }
+
+  .program-card__body {
+    display: block;
+  }
+
+  .program-card__badge,
+  .program-card__icon {
+    width: 83px;
+    height: 83px;
+  }
+
+  .program-card__badge {
+    margin-bottom: 44px;
+  }
+
+  .program-card__number {
+    right: 5px;
+    bottom: 5px;
+    font-size: 16px;
+  }
+
+  .program-card__title {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  .program-card__description {
+    margin-top: 8px;
+    font-size: 19px;
+  }
+
+  .program-card__link {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 18px;
+  }
+
+  .benefits__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .benefit {
+    padding: 18px;
+  }
+
+  .benefit__title {
+    font-size: 17px;
+  }
+
+  .benefit__description {
+    font-size: 14px;
+  }
+
+  .registration__panel {
+    padding: 40px 36px 36px;
+    border-radius: 30px;
+  }
+
+  .registration__grid {
+    gap: 16px 40px;
+  }
+
+  .registration__label {
+    font-size: 16px;
+  }
+
+  .registration__input {
+    min-height: 60px;
+    font-size: 18px;
+  }
+
+  .registration__select {
+    background-position: calc(100% - 22px) 27px, calc(100% - 16px) 27px;
+  }
+
+  .registration__checkbox {
+    width: 20px;
+    height: 20px;
+  }
+
+  .registration__checkbox-label {
+    font-size: 16px;
+  }
+
+  .registration__submit {
+    min-height: 56px;
+    padding-inline: 26px;
+    font-size: 18px;
+  }
+
+  .registration__error,
+  .registration__hint {
+    font-size: 13px;
+  }
+
+  .registration__privacy {
+    font-size: 12px;
+  }
+
+  .faq__list {
+    max-width: 1246px;
+    margin-inline: auto;
+    gap: 12px;
+  }
+}
+
+/* ---------- Accessibility: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
