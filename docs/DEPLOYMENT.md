@@ -11,12 +11,13 @@
   - `aa4a203` — Build responsive Aditi Learning Studio landing page
   - `226996b` — Add SVG favicon to prevent 404 on deployment
   - `5d62256` — Document originality audit, deployment URLs and live QA
+  - `04cf6cc` — Make index.html self-contained and add mobile preview fallback
 - Reviewer collaborator: not added (username was not supplied).
 
 ## Live preview
 
 - Production URL: https://aditi-learning-studio.vercel.app
-- Deployment URL: https://aditi-learning-studio-dlsl2qgft-ajaikarthicks-projects.vercel.app
+- Deployment URL: https://aditi-learning-studio-as4erjgo5-ajaikarthicks-projects.vercel.app
 - Vercel project: `ajaikarthicks-projects/aditi-learning-studio`
 - Deployment method: Vercel CLI static-site deployment, connected to the GitHub repo.
 - No build command is required; the repository root is the publish directory.
@@ -33,7 +34,7 @@ Checked after the final deployment with Playwright 1.65.1:
 | Google Chrome | Not installed | — | NOT_TESTED |
 | Apple Safari | Not available on Windows | — | NOT_TESTED |
 
-Local screenshots are in `docs/screenshots/`. Live checks are logged as `QA-L01`–`QA-L04` in `docs/BROWSER_COMPATIBILITY_LOG.csv`.
+After the self-contained build, live checks also confirmed inline CSS/JS, five embedded images, menu and form behaviour, **zero external requests** and zero errors at 390px and 1440px in both browsers. `MOBILE_VIEW.txt` and the preview PDF both return HTTP 200 from the live site. Live checks are logged as `QA-L01`–`QA-L08` in `docs/BROWSER_COMPATIBILITY_LOG.csv`; local screenshots are in `docs/screenshots/`.
 
 ## Publishing notes
 

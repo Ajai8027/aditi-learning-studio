@@ -96,7 +96,7 @@ Automated checks from `file://` with Playwright 1.65.1 on Windows.
 | Google Chrome | Not installed | NOT_TESTED | — |
 | Apple Safari | Not available on Windows | NOT_TESTED | — |
 
-Full results are in `docs/BROWSER_COMPATIBILITY_LOG.csv`. Edge is reported as Edge, not Chrome; Chrome-specific behaviour remains unverified.
+Full results are in `docs/BROWSER_COMPATIBILITY_LOG.csv` (including `QA-S01`–`QA-S04` for the self-contained build and `QA-L01`–`QA-L08` for live checks). Edge is reported as Edge, not Chrome; Chrome-specific behaviour remains unverified.
 
 ## Self-contained build and mobile viewing
 
